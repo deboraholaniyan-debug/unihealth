@@ -1,0 +1,34 @@
+study:
+  name: UniHealth
+  population: adult_icu
+  lookback_hours: 24
+  prediction_interval_hours: 6
+  prediction_horizon_hours: 24
+  timezone_policy: require_timezone_aware_timestamps
+
+cohort:
+  minimum_age_years: 18
+  retain_multiple_stays: true
+  split_unit: patient_id
+
+endpoint:
+  name: new_or_escalated_organ_support_composite
+  status: proposed_not_yet_validated
+  components:
+    - new_invasive_mechanical_ventilation
+    - new_vasopressor_support
+    - new_renal_replacement_therapy
+    - cardiac_arrest
+    - icu_death
+  note: >
+    Component-specific code lists, treatment-state rules, event timestamps,
+    exclusions and competing-event handling must be clinically validated
+    before generating labels.
+
+modalities:
+  - text
+  - image
+  - audio
+  - video
+  - tabular
+  - physiological

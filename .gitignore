@@ -1,0 +1,24 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+!.env.example
+data/
+datasets/
+outputs/
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.joblib
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local model artefacts and experiment results
+models/
